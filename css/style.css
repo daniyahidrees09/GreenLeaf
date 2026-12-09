@@ -1,0 +1,261 @@
+/* =========================================================
+   Green Leaf Organic Market – shared stylesheet (linked from every page)
+   Name: Dania Idrees
+   Registration Number: 325129
+   Written MOBILE-FIRST: base rules are for phones, media
+   queries at the bottom add layout for bigger screens.
+   ========================================================= */
+
+/* ---------- 1. Design tokens (from the Task 2 style guide) ---------- */
+:root {
+  --green: #387546;        /* primary: headings, buttons  (7.9:1 on white) */
+  --green-dark: #245332;   /* button hover */
+  --charcoal: #263238;     /* body text (12.2:1 on cream) */
+  --cream: #ffffff;        /* page background */
+  --mint: #e8f3e4;         /* light section background */
+  --amber: #ffb300;        /* accent colour from the style guide */
+  --error: #b00020;        /* error messages (7.3:1 on white) */
+  --white: #ffffff;
+  --border: #c5cbc8;
+
+  --font-body: "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-head: Georgia, "Times New Roman", serif;
+
+  --space-1: 0.5rem;   /* 8px  */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-6: 3rem;     /* 48px */
+  --radius: 8px;
+}
+
+/* ---------- 2. Reset ---------- */
+* , *::before, *::after { box-sizing: border-box; }  /* width includes padding + border */
+body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+
+/* ---------- 3. Base typography ---------- */
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;              /* 16px – respects the user's text-size setting */
+  line-height: 1.5;
+  color: var(--charcoal);
+  background-color: var(--cream);
+}
+
+h1, h2, h3 { font-family: var(--font-head); color: var(--green); line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin-bottom: var(--space-2); }
+h2 { font-size: 1.56rem; margin-bottom: var(--space-2); }
+h3 { font-size: 1.25rem; margin-bottom: var(--space-1); }
+p, ul, ol, dl { margin-bottom: var(--space-2); }
+ul, ol { padding-left: 1.4rem; }
+li { margin-bottom: 0.25rem; }
+.lead { font-size: 1.15rem; max-width: 65ch; }
+.small { font-size: 0.9rem; }
+address { font-style: normal; margin-bottom: var(--space-2); }
+
+/* Images never overflow their container (fluid images) */
+img { max-width: 80%; height: auto; display: block; margin: auto; }
+figure img { border-radius: var(--radius); }
+figcaption { font-size: 0.9rem; margin-top: var(--space-1); }
+
+/* ---------- 4. Links, buttons and focus ---------- */
+a { color: var(--green); }
+a:hover { text-decoration-thickness: 3px; }
+
+/* Visible focus for keyboard users – never remove without a replacement */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--charcoal);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-block;
+  min-height: 44px;                 /* comfortable touch target */
+  padding: 0.75rem 1.4rem;
+  background: var(--green);
+  color: var(--white);
+  font: 700 1.05rem var(--font-body);
+  text-decoration: none;
+  border: 2px solid var(--green);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.button:hover { background: var(--green-dark); }
+.button:active { transform: translateY(1px); }
+.button-secondary { background: var(--white); color: var(--green); }
+.button-secondary:hover { background: var(--mint); }
+.text-link { font-weight: 700; margin-left: var(--space-2); }
+
+/* Skip link: hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute; left: var(--space-2); top: -4rem;
+  background: var(--charcoal); color: var(--white);
+  padding: var(--space-1) var(--space-2); z-index: 10;
+}
+.skip-link:focus { top: var(--space-1); }
+
+/* ---------- 5. Layout helpers ---------- */
+.container { width: min(100% - 2rem, 70rem); margin-inline: auto; }  /* centred, max 1120px */
+.narrow { max-width: 46rem; }
+.section { padding-block: var(--space-6); }
+.section-alt { background: var(--mint); }
+.page-intro { background: var(--white); padding-block: var(--space-4); border-bottom: 1px solid var(--border); }
+
+/* Two columns on wide screens, one on phones (see media query) */
+/* minmax(0, 1fr) lets a wide table scroll inside the column instead of stretching the page */
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+
+/* Responsive cards with NO media query: as many 16rem cards as fit */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-3);
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  display: flex;               /* Flexbox column so the link sits at the bottom */
+  flex-direction: column;
+}
+.card p { flex-grow: 1; }
+.card a { font-weight: 700; }
+
+/* ---------- 6. Header and navigation ---------- */
+.site-header { background: var(--mint); border-bottom: 4px solid var(--green); }
+.header-inner {
+  display: flex;               /* logo left, menu button right */
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+}
+.logo img { width: 180px; }
+
+.menu-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font: 700 1rem var(--font-body);
+  color: var(--charcoal);
+  background: var(--white);
+  border: 2px solid var(--charcoal);
+  border-radius: 6px;
+  cursor: pointer;
+}
+nav { width: 100%; }           /* on phones the menu takes the full width */
+.main-menu { list-style: none; padding: 0; margin: 0; }
+.main-menu a {
+  display: block;
+  padding: 0.75rem 0.5rem;     /* big tap targets */
+  font-weight: 700;
+  text-decoration: none;
+  border-top: 1px solid var(--border);
+}
+.main-menu a:hover { background: var(--mint); }
+/* The current page is highlighted (navigation principle) */
+.main-menu a[aria-current="page"] { color: var(--charcoal); background: var(--mint); border-left: 4px solid var(--green); }
+
+/* Phones: menu hidden until the button is clicked (JavaScript adds "is-open") */
+.main-menu { display: block; }
+.main-menu.is-open { display: block; }
+
+/* ---------- 7. Home page ---------- */
+.hero { background: var(--white); padding-block: var(--space-4); }
+.hero-grid { display: grid; gap: var(--space-4); align-items: center; }
+.hero img { border-radius: var(--radius); }
+.hours { font-size: 1.1rem; margin-bottom: var(--space-1); }
+.open-status { font-weight: 700; padding: 0.4rem 0.8rem; border-radius: 6px; display: inline-block; }
+.open-status.is-open { background: var(--mint); color: var(--green); }
+.open-status.is-closed { background: #eceff1; color: var(--charcoal); }
+.hero-actions { margin-top: var(--space-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.hero-actions .text-link { margin-left: 0; }
+
+.ticks { list-style: none; padding-left: 0; }
+.ticks li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+.hours-list div { display: flex; justify-content: space-between; gap: var(--space-2); padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.hours-list dt { font-weight: 700; }
+
+/* ---------- 8. Tables ---------- */
+.table-wrap { overflow-x: auto; margin-bottom: var(--space-2); }  /* scrolls sideways on small phones */
+table { border-collapse: collapse; width: 100%; min-width: 0rem; background: var(--white); }
+caption { text-align: left; font-weight: 700; padding-bottom: var(--space-1); }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border: 1px solid var(--border); }
+th { background: var(--green); color: var(--white); }
+tbody tr:nth-child(even) { background: #f3f6f4; }
+
+/* ---------- 9. Workshops page ---------- */
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-3); }
+.filter label { font-weight: 700; }
+.filter select { width: auto; min-width: 14rem; }   /* dropdown does not need the full width */
+.card .badge { font-size: 0.85rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: var(--space-1); flex-grow: 0; align-self: flex-start; }
+.badge-beginner { background: var(--mint); color: var(--green); }
+.badge-improver { background: #fff3cd; color: #6b4e00; }
+.badge-advanced { background: #ffe0e0; color: #8b0016; }
+[hidden] { display: none; }   /* hidden cards really disappear */
+
+/* ---------- 10. FAQ (show/hide with JavaScript) ---------- */
+.faq h3 { margin: 0; }
+.faq-btn {
+  width: 100%; text-align: left;
+  font: 700 1.05rem var(--font-body); color: var(--charcoal);
+  background: var(--white); border: 1px solid var(--border);
+  padding: 0.9rem 1rem; margin-top: var(--space-1); cursor: pointer;
+}
+.faq-btn::after { content: " +"; float: right; color: var(--green); }
+.faq-btn[aria-expanded="true"]::after { content: " –"; }
+.faq-answer { background: var(--white); border: 1px solid var(--border); border-top: 0; padding: 0.8rem 1rem 0.1rem; }
+
+/* ---------- 11. Forms ---------- */
+.form-group { margin-bottom: var(--space-3); border: 0; padding: 0; }
+label, legend { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+.radio { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0; }
+.radio label { font-weight: 400; margin: 0; }
+.radio input { width: 1.4rem; height: 1.4rem; }
+input[type="text"], input[type="number"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+  width: 100%;
+  font: 1rem var(--font-body);       /* 16px stops iPhones zooming in */
+  padding: 0.65rem;
+  border: 2px solid var(--charcoal);
+  border-radius: 4px;
+  background: var(--white);
+}
+.hint { font-size: 0.9rem; color: #4a5559; margin-bottom: 0.25rem; }
+.error { color: var(--error); font-weight: 700; margin-bottom: 0.25rem; }
+/* Box with a mistake: JavaScript adds the class "is-invalid" */
+.form-group .is-invalid { border-color: var(--error); border-width: 3px; }
+.success { border: 4px solid var(--green); background: var(--mint); padding: var(--space-2); margin-bottom: var(--space-3); }
+
+.contact-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3); }
+
+/* ---------- 12. Footer ---------- */
+.site-footer { background: var(--green-dark); color: var(--white); padding-block: var(--space-4) var(--space-2); }
+.site-footer h2 { color: var(--white); font-size: 1.2rem; }
+.site-footer a { color: var(--white); }
+.footer-grid { display: grid; gap: var(--space-3); }
+
+/* =========================================================
+   MEDIA QUERIES – add layout for bigger screens
+   ========================================================= */
+
+/* Tablets and up: 48em = 768px */
+@media (min-width: 48em) {
+  .menu-btn { display: none; }                /* no menu button needed */
+  .main-menu { display: flex; gap: var(--space-1); }
+  nav { width: auto; }
+  .main-menu a { border-top: 0; border-radius: 6px; padding: 0.6rem 0.8rem; }
+  .main-menu a[aria-current="page"] { border-left: 0; border-bottom: 4px solid var(--green); }
+  .logo img { width: 220px; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+  .two-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Desktops: 64em = 1024px */
+@media (min-width: 64em) {
+  .hero-grid { grid-template-columns: 1.2fr 1fr; }
+  .form-layout { grid-template-columns: 2fr 1fr; }
+  body { font-size: 1.0625rem; }   /* 17px on large screens */
+}

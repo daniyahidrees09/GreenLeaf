@@ -1,0 +1,72 @@
+<!-- Name: Dania Idrees, 325129: Dania Idrees -->
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place an Order | Green Leaf </title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+           <h1>Green Leaf</h1> 
+           <nav class="main-menu">
+              <a href="order.html">Order</a>
+            <a href="products.html">Product</a>
+            <a href="index.html">Home</a>
+           </nav>
+            
+    </header>
+   <main class="container"> 
+    <section> 
+        <h2> Place Your Order </h2>
+        <p> Please complete the form below to place an order for your favourite organic fruits and vegetables. </p>
+        <form id="orderForm" novalidate> 
+            <div class="form-group">
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name">
+    <p id="nameError" class="error"></p>
+</div> 
+
+<div class="form-group"> 
+    <label for="email"> Email Address </label>
+    <input type="email" id="email" name="email">
+    <p id="emailError" class="error"> </p>
+</div>
+<div class="form-group">
+    <label for="product"> Select Product </label> 
+<select id="product" name="product"> 
+    <option value="apples"> Apples </option>
+    <option value="banana"> Bananas</option>
+    <option value="strawberries"> Strawberries </option>
+    <option value="oranges"> Oranges </option>
+    <option value="carrots"> Carrots </option>
+    <option value="tomatoes"> Tomatoes </option>
+    <option value="cucumber"> Cucumber </option>
+    <option value="broccolli"> Broccolli </option>
+</select>
+</div> 
+<div class="form-group">
+    <label for="quantity"> Quantity (kg) </label> 
+    <input type="number" id="quantity" name="quantity" min="1"> 
+    <p id="quantityError" class="error"> </p>
+</div>
+<button type="submit" class="button">Place Order</button>
+<p id="successMessage"></p>
+        </form>
+    </section>
+   </main>
+
+   <footer class="site-footer"> 
+    <h2> Contact Us</h2>
+    <p> Phone: +971 5X XXX XXXX </p>
+    <p> Email: greenleaf@example.com</p>
+    <p> Instagram: @greenleaforganic</p>
+    <p> Snapchat: @greenleaf_organic</p>
+    <p> Location: Abu Dhabi, UAE </p>
+    <p> © 2026 Green Leaf Organic Market. All rights reserved.</p>
+   </footer>
+</body>
+</html>
